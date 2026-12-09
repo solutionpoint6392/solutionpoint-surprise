@@ -222,8 +222,19 @@
                 const defaultTheme = isAnniversary ? "red" : "blue";
                 applyTheme(data.theme || defaultTheme);
 
+                // Floating Symbol (heart, star, flower, sparkle, or custom emoji)
+                const symbolMap = {
+                    heart: "♥",
+                    star: "★",
+                    sparkle: "✨",
+                    flower: "✿"
+                };
+                const defaultSymbol = isAnniversary ? "♥" : "★";
+                const rawSymbol = (data.symbol || "").trim();
+                const chosenSymbol = symbolMap[rawSymbol.toLowerCase()] || rawSymbol || defaultSymbol;
+
                 document.querySelectorAll(".heart").forEach(el => {
-                    el.textContent = isAnniversary ? "♥" : "★";
+                    el.textContent = chosenSymbol;
                 });
 
                 const defaultGreeting = isAnniversary ? "Happy Anniversary" : "Happy Birthday";
@@ -314,7 +325,7 @@
                 bgMusic2.pause();
             });
 
-            // Check URL for /customername (e.g. /piyali)
+            // Check URL for /customername (e.g. /piyali123)
             const pathSegment = window.location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0].toLowerCase();
             if (pathSegment && pathSegment !== "index.html") {
                 urlFolderSlug = pathSegment;
@@ -345,7 +356,6 @@
                 const pwd = pwdInput.value.trim().toLowerCase();
                 if (!pwd) return;
 
-                // Agar URL mein /piyali pehle se loaded hai
                 if (preloadedData) {
                     const expectedPwd = (preloadedData.password || urlFolderSlug).trim().toLowerCase();
                     if (pwd === expectedPwd) {
@@ -359,7 +369,6 @@
                     return;
                 }
 
-                // Agar bina /customername ke direct main link khola hai
                 unlockBtn.textContent = "Checking...";
                 const folderPath = `customers/${pwd}`;
 
