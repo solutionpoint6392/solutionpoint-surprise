@@ -1,9 +1,11 @@
 {
   "occasion": "birthday",
   "theme": "pink",
+  "symbol": "heart",
   "name": "Piyali",
-  "welcomeTitle": "Happy Birthday to the sweetest soul!",
-  "welcomeText": "Today is all about you! A little surprise awaits...",
+  "password": "piyali2305",
+  "welcomeTitle": "Today my love came into this world, on May 23th!",
+  "welcomeText": "Yes, it's YOU! A little surprise awaits...",
   "balloons": ["Wishing", "You", "Pure", "Joy"],
   "photos": [
     "photo1.jpg",
